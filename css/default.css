@@ -321,6 +321,35 @@ article .header {
   background-position: left top;
 }
 
+.button {
+  display: inline-block;
+  margin: 0 0 1.6rem;
+  padding: 0.4rem 1rem;
+  border: 1px solid var(--surface1);
+  border-radius: 3px;
+  background: var(--surface0);
+  text-decoration: none;
+}
+
+.button:link,
+.button:visited {
+  color: var(--blue);
+}
+
+.button:hover {
+  border-color: var(--mauve);
+  background: var(--surface1);
+  color: var(--sky);
+}
+
+.cv-preview {
+  display: block;
+  max-width: 68rem;
+  margin: 1.4rem 0;
+  border: 1px solid var(--surface0);
+  border-radius: 6px;
+}
+
 .statusbar {
   position: sticky;
   bottom: 0;

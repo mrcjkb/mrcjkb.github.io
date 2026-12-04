@@ -49,6 +49,20 @@
               --unicodes=U+0020-00FF,U+2000-206F,U+2190-21FF,U+F071,U+F418,U+F15C6
           done
         '';
+
+      cv-preview =
+        config.pkgs.runCommand "cv-preview" {
+          nativeBuildInputs = [
+            config.pkgs.imagemagick
+            config.pkgs.ghostscript
+          ];
+        } ''
+          mkdir -p $out
+          magick -density 110 "${cv-pkg}/cv_en_detailed.pdf[0]" \
+            -background white -alpha remove -alpha off \
+            -depth 8 -colors 256 -define png:compression-level=9 \
+            png8:$out/cv-preview.png
+        '';
     in {
       cabal = {
         author = "Marc Jakobi";
@@ -114,6 +128,8 @@
             mkdir -p fonts files
             cp -f ${jetbrains-mono-woff2}/*.woff2 fonts/
             chmod u+w fonts/*.woff2
+            cp -f ${cv-preview}/cv-preview.png images/
+            chmod u+w images/cv-preview.png
             cp -f ${cv-pkg}/* files/
             chmod u+w files/*
           ''
@@ -150,6 +166,8 @@
               cp ${cv-pkg}/* files/
               mkdir -p fonts
               cp ${jetbrains-mono-woff2}/*.woff2 fonts/
+              mkdir -p images
+              cp ${cv-preview}/cv-preview.png images/
               ${lib.getExe site-pkg} build --verbose
               runHook postBuild
             '';
