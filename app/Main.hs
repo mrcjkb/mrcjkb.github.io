@@ -7,7 +7,7 @@ import  Prelude
 import  Skylighting.Types (Style (..), TokenStyle (..), Color, ToColor (..), TokenType (..), defStyle)
 import  Text.Pandoc.Definition (Block (CodeBlock), Pandoc)
 import  Text.Pandoc.Highlighting
-import  Text.Pandoc.Options (WriterOptions (..))
+import  Text.Pandoc.Options (HighlightMethod (..), WriterOptions (..))
 import  Text.Pandoc.Walk (walk)
 
 main :: IO ()
@@ -163,7 +163,7 @@ pandocCompiler' =
   pandocCompilerWithTransform
     defaultHakyllReaderOptions
     defaultHakyllWriterOptions
-      { writerHighlightStyle   = Just pandocCodeStyle
+      { writerHighlightMethod = Skylighting pandocCodeStyle
       }
     addLineNumbers
 

@@ -64,6 +64,7 @@
             png8:$out/cv-preview.png
         '';
     in {
+      compiler = "ghc912";
       cabal = {
         author = "Marc Jakobi";
         build-type = "Simple";
